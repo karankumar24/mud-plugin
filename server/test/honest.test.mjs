@@ -1,4 +1,4 @@
-// Found on 2 January 2027 by people who had not seen the code: where a tool said "fine" and it was not, or refused what was fine.
+// A tool must never say "fine" when it is not, nor refuse what is fine.
 import { after, test } from 'node:test'; import assert from 'node:assert/strict'; import { mkdtemp, rm, writeFile } from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
 import { floorFrom, planFloor } from '../src/floor.mjs'; import { inMulti, union } from '../src/geometry.mjs'; import { inspectGlb } from '../src/glb.mjs'; import { aimAt, attackSpots } from '../src/visit.mjs'; import { buildWorld } from '../src/world.mjs'; import { arrivals, blockers, solids } from '../src/place.mjs';
 const dir = await mkdtemp(path.join(os.tmpdir(), 'mud-h2-')); after(() => rm(dir, { recursive: true, force: true })); let n = 0;
