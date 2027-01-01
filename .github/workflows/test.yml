@@ -1,0 +1,38 @@
+# The tests on the three systems people use. Pull requests are tested too, with read-only rights and no secrets.
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', 'extension/**', '.claude-plugin/**', '.github/workflows/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      # The committed server is what people get, so it must be the one this code makes.
+      - if: runner.os == 'Linux'
+        run: npm run build && git diff --exit-code --stat -- dist
+      - run: npm test
+      # Makes the Claude Desktop file, which also starts the built server once.
+      - run: npm run pack

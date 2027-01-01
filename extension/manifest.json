@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "MUD Editor Link",
+  "version": "0.2.0",
+  "description": "Lets Claude on this computer see and change the MUD world you have open, only after you press Connect. Not made by MUD Foundation.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwWdy5+wyZ2+gelz070JDEXwUrlUC73OrSLeqoA53DzQr1wNj6GIbroEJzKdsglcceFS0KxAF+HpsgMHJfnv3dzHp83Q5jTGWN/36DbStFee9LmAb7VJpQs4EWMijLI564n5+i9bs/TA8ASsLVqvn8srPOz7nFLuUs0cD6W2n+PI8jQA27AiQcnc647bRrK4R+Wxj5Js3FDVDZIjdj5RR/1CpBUqLOD912zZlvowatoCSf7Ni+7pQjjS73uvCn0VPQaqRLynYl+DmtNvlvMl9aL/PnadF2u2qx6ODWKQ+Au32AoM7AHd9okU4Ouu8zRopPPNzm9TpJEHx1Ku0Zk2jiwIDAQAB",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MUD Editor Link"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://verse.mud.foundation/xr-creator/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

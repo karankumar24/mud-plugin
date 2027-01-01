@@ -1,0 +1,14 @@
+{
+  "name": "mud-plugin",
+  "owner": {
+    "name": "Karan Kumar"
+  },
+  "plugins": [
+    {
+      "name": "mud",
+      "source": "./",
+      "description": "Build, test and fix worlds on the MUD XR platform"
+    }
+  ],
+  "description": "Tools and know-how for the MUD XR platform"
+}

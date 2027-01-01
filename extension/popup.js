@@ -1,0 +1,12 @@
+const $ = id => document.getElementById(id), ask = m => chrome.runtime.sendMessage(m), asked = new URLSearchParams(location.search).get('tab'); // (a test opens this page in a tab of its own)
+const tab = asked ? await chrome.tabs.get(+asked) : (await chrome.tabs.query({ active: true, currentWindow: true }))[0], say = (t, e = '') => { $('text').textContent = t; $('error').textContent = e; };
+function button(text, run, cls = '') { const b = document.createElement('button'); b.textContent = text; b.className = cls; b.onclick = run; $('list').append(b); return b; }
+async function draw(error = '') {
+  $('list').replaceChildren(); $('form').hidden = true; const s = await ask({ do: 'state', tab: tab?.id, url: tab?.url }); $('forget').hidden = !s?.known;
+  if (s?.link) { say(s.link.on ? `Connected to Claude (${s.link.name}).` : 'Claude is not answering. Trying again...', error); button('Disconnect', async () => { await ask({ do: 'disconnect', tab: tab.id }); draw(); }, 'plain'); return; }
+  if (!s?.ok) { say('Open your world in MUD\'s XR Creator Studio, then click this icon again.', error); let u; try { u = new URL(tab.url); } catch { /* an empty tab */ } if (u?.protocol === 'https:' && u.hostname !== 'verse.mud.foundation') button(`MUD runs on ${u.hostname} here: allow it`, async () => { if (await chrome.permissions.request({ origins: [`https://${u.hostname}/*`] })) draw(); }, 'plain'); return; }
+  say('Looking for Claude...', error); const list = s.known ? await ask({ do: 'sessions' }) : []; $('form').hidden = false;
+  say(list.length ? 'Which Claude session may control this tab?' : s.known ? 'No Claude session is waiting. Ask Claude to connect to the MUD editor, then open this again. Or type its code.' : 'Ask Claude to connect to the MUD editor. It shows a code. Type it here once.', error); for (const x of list) button(`Connect to ${x.name}${x.busy ? ' (takes over from its other tab)' : ''}`, () => go({ port: x.port }));
+}
+async function go(m) { document.querySelectorAll('button').forEach(b => { b.disabled = true; }); const r = await ask({ do: 'connect', tab: tab.id, ...m }); document.querySelectorAll('button').forEach(b => { b.disabled = false; }); $('code').value = ''; draw(r?.error ?? ''); }
+$('form').onsubmit = e => { e.preventDefault(); if ($('code').value.trim()) go({ code: $('code').value }); }; $('forget').onclick = async () => { await ask({ do: 'forget' }); draw(); }; draw();

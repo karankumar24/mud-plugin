@@ -1,0 +1,29 @@
+{
+  "name": "mud-tools-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server: make and prove walking floors, inspect .glb files and test published MUD worlds as a visitor.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild src/index.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/server.mjs --external:playwright-core --legal-comments=linked --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);if(+process.versions.node.split('.')[0]<20){process.stderr.write('The MUD plugin needs Node.js 20 or newer; this is '+process.versions.node+'. Fix: install the LTS version from https://nodejs.org, then restart Claude.\\n');process.exit(1)}\" && esbuild src/live/window-main.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/window-main.mjs --external:playwright-core --legal-comments=linked --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);if(+process.versions.node.split('.')[0]<20){process.stderr.write('The MUD plugin needs Node.js 20 or newer; this is '+process.versions.node+'. Fix: install the LTS version from https://nodejs.org, then restart Claude.\\n');process.exit(1)}\" && esbuild src/preview-page.js --bundle --minify --format=iife --target=chrome120 --legal-comments=linked --outfile=dist/preview-page.js",
+    "pack": "npm run build && node scripts/pack.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "acorn": "^8.19.2",
+    "clipper-lib": "6.4.2",
+    "earcut": "^3.0.0",
+    "playwright-core": "1.66.1",
+    "ws": "8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "esbuild": "0.28.2",
+    "three": "0.170.0"
+  }
+}

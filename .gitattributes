@@ -1,0 +1,2 @@
+# The same files on every system. Windows would otherwise change line endings, in the built server too.
+* text=auto eol=lf

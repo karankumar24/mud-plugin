@@ -1,0 +1,24 @@
+{
+  "name": "mud",
+  "description": "Say what world you want and Claude builds it on the MUD XR platform: live in MUD's editor in a window where you sign in, with pictures, undo, safe walking floors, test links and a visit as a stranger.",
+  "author": {
+    "name": "Karan Kumar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mud",
+    "xr",
+    "vr",
+    "webxr",
+    "glb",
+    "3d"
+  ],
+  "mcpServers": {
+    "mud-tools": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/dist/server.mjs"
+      ]
+    }
+  }
+}
